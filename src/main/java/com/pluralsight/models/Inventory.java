@@ -1,12 +1,39 @@
 package com.pluralsight.models;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.util.*;
 
 public class Inventory {
     private HashMap<Integer, Product> products;
+    private String filePath;
 
-    public Inventory() {
+    public Inventory(String filePath) {
         this.products = new HashMap<>();
+        this.filePath = filePath;
+        this.importProducts();
+    }
+
+    public void importProducts() {
+        try {
+            FileReader fr = new FileReader(this.filePath);
+            BufferedReader br = new BufferedReader(fr);
+
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] productDetails = line.split("\\|");
+                int id = Integer.parseInt(productDetails[0]);
+                String name = productDetails[1];
+                float price = Float.parseFloat(productDetails[2]);
+                Product product = new Product(id, name, price);
+                this.addProduct(product);
+            }
+
+            br.close();
+            fr.close();
+        } catch (Exception e) {
+            System.out.println("Error importing products: " + e.getMessage());
+        }
     }
 
     public void addProduct(Product product) {

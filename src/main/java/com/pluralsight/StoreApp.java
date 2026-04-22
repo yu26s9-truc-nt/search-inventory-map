@@ -2,34 +2,11 @@ package com.pluralsight;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.io.*;
 
 import com.pluralsight.models.*;
 import com.pluralsight.ui.Console;
 
 public class StoreApp {
-    public static void importProducts(Inventory inventory) {
-        try {
-            FileReader fr = new FileReader("inventory.csv");
-            BufferedReader br = new BufferedReader(fr);
-
-            String line;
-            while ((line = br.readLine()) != null) {
-                String[] productDetails = line.split("\\|");
-                int id = Integer.parseInt(productDetails[0]);
-                String name = productDetails[1];
-                float price = Float.parseFloat(productDetails[2]);
-                Product product = new Product(id, name, price);
-                inventory.addProduct(product);
-            }
-
-            br.close();
-            fr.close();
-        } catch (Exception e) {
-            System.out.println("Error importing products: " + e.getMessage());
-        }
-    }
-
     public static void displayProducts(ArrayList<Product> products) {
         products.sort(Comparator.comparing(Product::getName));
         for (Product product : products) {
@@ -71,8 +48,7 @@ public class StoreApp {
     }
 
     public static void main(String[] args) {
-        Inventory inventory = new Inventory();
-        importProducts(inventory);
+        Inventory inventory = new Inventory("inventory.csv");
 
         System.out.println("What do you want to do?");
         System.out.println("    1. List all products");
