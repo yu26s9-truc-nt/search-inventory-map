@@ -7,6 +7,8 @@ import com.pluralsight.models.*;
 import com.pluralsight.ui.Console;
 
 public class StoreApp {
+    public static Inventory inventory = new Inventory("inventory.csv");
+
     public static void displayProducts(ArrayList<Product> products) {
         products.sort(Comparator.comparing(Product::getName));
         for (Product product : products) {
@@ -14,11 +16,11 @@ public class StoreApp {
         }
     }
 
-    public static void listAllProducts(Inventory inventory) {
+    public static void listAllProducts() {
         displayProducts(inventory.getProducts());
     }
 
-    public static void searchProductById(Inventory inventory) {
+    public static void searchProductById() {
         int id = Console.promptForInt("Enter product id: ");
         Product product = inventory.getProductById(id);
         if (product != null) {
@@ -28,7 +30,7 @@ public class StoreApp {
         }
     }
 
-    public static void filterProductsWithinPriceRange(Inventory inventory) {
+    public static void filterProductsWithinPriceRange() {
         float minPrice = Console.promptForFloat("Enter minimum price: ");
         float maxPrice = Console.promptForFloat("Enter maximum price: ");
         ArrayList<Product> products = inventory.getProductsWithinPriceRange(minPrice, maxPrice);
@@ -39,7 +41,7 @@ public class StoreApp {
         }
     }
 
-    public static void addNewProduct(Inventory inventory) {
+    public static void addNewProduct() {
         int id = Console.promptForInt("Enter product id: ");
         String name = Console.promptForString("Enter product name: ");
         float price = Console.promptForFloat("Enter product price: ");
@@ -48,8 +50,6 @@ public class StoreApp {
     }
 
     public static void main(String[] args) {
-        Inventory inventory = new Inventory("inventory.csv");
-
         System.out.println("What do you want to do?");
         System.out.println("    1. List all products");
         System.out.println("    2. Lookup a product by its id");
@@ -64,18 +64,18 @@ public class StoreApp {
             }
             switch (option) {
                 case 1:
-                    listAllProducts(inventory);
+                    listAllProducts();
                     break;
                 case 2:
-                    searchProductById(inventory);
+                    searchProductById();
                     continueSearch = Console.promptForYesNo("Do you want to search again (yes/no)? ");
                     break;
                 case 3:
-                    filterProductsWithinPriceRange(inventory);
+                    filterProductsWithinPriceRange();
                     continueSearch = Console.promptForYesNo("Do you want to search again (yes/no)? ");
                     break;
                 case 4:
-                    addNewProduct(inventory);
+                    addNewProduct();
                     break;
                 case 5:
                     System.out.println("Good bye!");
